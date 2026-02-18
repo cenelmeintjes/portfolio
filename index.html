@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cenél Meintjes — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --cream: #faf8f5;
+  --gold: #b8972a;
+  --navy: #1a3a5c;
+  --slate: #4a5568;
+  --border: #e2dfd9;
+  --accent: #c8a84b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ────────────────────────────────────────────────────────────── */
+header {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(184,151,42,0.15), transparent 70%);
+  border-radius: 50%;
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 20px) scale(1.1); }
+}
+
+h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s ease;
+}
+
+.tagline {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 300;
+  color: rgba(250,248,245,0.85);
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1s ease;
+}
+
+.contact-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1.2s ease;
+}
+
+.contact-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+
+.contact-links a:hover {
+  color: var(--cream);
+  border-bottom-color: var(--accent);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── MAIN CONTENT ──────────────────────────────────────────────────────── */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+section {
+  margin-bottom: 4rem;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+section:nth-child(1) { animation-delay: 0.2s; }
+section:nth-child(2) { animation-delay: 0.4s; }
+section:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+h2 {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.8rem;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+}
+
+/* ── ABOUT SECTION ─────────────────────────────────────────────────────── */
+.about-text {
+  font-size: 1.05rem;
+  color: var(--slate);
+  line-height: 1.8;
+  max-width: 700px;
+}
+
+.about-text strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ── CASE STUDIES ──────────────────────────────────────────────────────── */
+.case-study {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-study::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+
+.case-study:hover::before {
+  transform: scaleY(1);
+}
+
+.case-study:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(26,58,92,0.12);
+}
+
+.case-study h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.case-meta {
+  font-size: 0.88rem;
+  color: var(--slate);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.case-meta span {
+  margin-right: 1.2rem;
+  white-space: nowrap;
+}
+
+.case-section {
+  margin-bottom: 1.5rem;
+}
+
+.case-section h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.case-section p {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--slate);
+}
+
+.case-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.case-section li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--slate);
+}
+
+.case-section li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.result-highlight {
+  background: linear-gradient(120deg, rgba(184,151,42,0.08) 0%, rgba(26,58,92,0.08) 100%);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.2rem;
+  margin-top: 1rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.result-highlight p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.result-highlight p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── FOOTER ────────────────────────────────────────────────────────────── */
+footer {
+  background: var(--navy);
+  color: var(--cream);
+  text-align: center;
+  padding: 2.5rem 2rem;
+  margin-top: 4rem;
+}
+
+footer p {
+  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+  opacity: 0.9;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: var(--cream);
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  header { padding: 3rem 1.5rem 2rem; }
+  main { padding: 2rem 1.5rem; }
+  .case-study { padding: 1.5rem; }
+  .case-meta span { display: block; margin-bottom: 0.3rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cenél Cecelia Meintjes</h1>
+  <p class="tagline">Senior Administrative Professional · Compliance · Operations · Remote Work Specialist</p>
+  <div class="contact-links">
+    <a href="mailto:cecelia.meintjes@gmail.com">cecelia.meintjes@gmail.com</a>
+    <a href="tel:+27687382166">+27 68 738 2166</a>
+    <a href="https://linkedin.com/in/cenel-meintjes-428652375" target="_blank">LinkedIn Profile</a>
+    <a href="https://github.com/cenelmeintjes" target="_blank">GitHub</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-text">
+      <p>I am a <strong>senior administrative professional</strong> with 25+ years of experience delivering end-to-end workflow ownership, compliance administration, and operational coordination across healthcare, agriculture, hospitality, and trading environments.</p>
+      <p style="margin-top: 1rem;">My expertise lies in <strong>document control, CRM data quality, finance administration (AP/AR, reconciliations), SLA monitoring, and process standardisation</strong>. I am remote-ready with a dedicated home office, stable fibre internet, and backup power — fully available to support global teams across time zones.</p>
+      <p style="margin-top: 1rem;">Below are three case studies demonstrating how I've applied these skills to solve real operational challenges.</p>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="case-studies">
+    <h2>Case Studies</h2>
+
+    <!-- Case Study 1 -->
+    <div class="case-study">
+      <h3>Client Account Data Migration — AFGRI Feeds Acquisition</h3>
+      <div class="case-meta">
+        <span>📋 Role: Senior Administrative Clerk</span>
+        <span>📅 Duration: 3 months (2013)</span>
+        <span>🔧 Tools: Excel, Internal ERP, Customer Database</span>
+      </div>
+
+      <div class="case-section">
+        <h4>Situation</h4>
+        <p>AFGRI Feeds acquired NatalAgri in 2013, bringing together two separate customer databases covering hundreds of active accounts across multiple depot locations. The legacy NatalAgri customer records needed to be migrated into AFGRI's central system without losing historical data, pricing agreements, or contact information. Any data loss or errors would disrupt invoicing, pricing accuracy, and customer relationships.</p>
+      </div>
+
+      <div class="case-section">
+        <h4>Task</h4>
+        <p>I was assigned responsibility for coordinating the full administrative side of the customer account migration. My role was to ensure 100% data accuracy, validate that all pricing structures transferred correctly, reconcile historical transaction records, and maintain operational continuity throughout the transition period.</p>
+      </div>
+
+      <div class="case-section">
+        <h4>Action</h4>
+        <ul>
+          <li>Audited legacy database: Identified 847 active customer accounts requiring migration and flagged 53 accounts with incomplete or conflicting data for manual review</li>
+          <li>Developed validation checklist: Created a standardised verification process covering account numbers, contact details, pricing tiers, credit terms, and transaction history</li>
+          <li>Coordinated cross-functional reconciliation: Worked with sales team and finance to validate pricing agreements and outstanding balances before migration</li>
+          <li>Executed phased migration: Migrated accounts in batches by depot location, testing each batch before proceeding to minimise risk of system-wide errors</li>
+          <li>Documented process: Built step-by-step migration procedures and troubleshooting guide for future acquisitions</li>
+        </ul>
+      </div>
+
+      <div class="case-section">
+        <h4>Result</h4>
+        <div class="result-highlight">
+          <p><strong>✓ Migrated 847 customer accounts with zero data loss and zero invoicing errors post-migration</strong></p>
+          <p>✓ Identified and resolved 53 data integrity issues before they reached the new system, preventing future billing disputes</p>
+          <p>✓ Reduced post-migration customer service inquiries by maintaining full transaction history visibility</p>
+          <p>✓ Process documentation was adopted as the standard template for subsequent depot integrations across the AFGRI network</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 2 -->
+    <div class="case-study">
+      <h3>Administrative Template Standardisation — AFGRI Depot Network</h3>
+      <div class="case-meta">
+        <span>📋 Role: Senior Administrative Clerk</span>
+        <span>📅 Duration: Ongoing (2000–2014)</span>
+        <span>🔧 Tools: Excel, Word, Internal Systems</span>
+      </div>
+
+      <div class="case-section">
+        <h4>Situation</h4>
+        <p>AFGRI Feeds operated multiple depot locations across South Africa, each managing their own administrative documentation, reporting templates, and internal procedures. This inconsistency led to confusion during head office consolidation, duplicate work across depots, and difficulty comparing performance metrics between locations. There was no centralised standard for how invoices, reports, or correspondence should be structured.</p>
+      </div>
+
+      <div class="case-section">
+        <h4>Task</h4>
+        <p>Develop and implement standardised administrative templates and operating procedures that could be adopted across all depot locations, reducing rework and improving consistency in reporting, invoicing, and internal documentation.</p>
+      </div>
+
+      <div class="case-section">
+        <h4>Action</h4>
+        <ul>
+          <li>Audited existing templates: Reviewed administrative documents from multiple depots to identify common elements and areas of inconsistency</li>
+          <li>Built standardised templates: Created master templates for monthly sales reports, stock analyses, invoicing formats, quotations, and internal correspondence</li>
+          <li>Documented procedures: Wrote step-by-step guides for using each template, including data entry rules and formatting standards</li>
+          <li>Trained depot staff: Coordinated training sessions to ensure all administrative staff understood and adopted the new templates</li>
+          <li>Implemented version control: Established a central repository for templates to ensure depots always used the latest approved version</li>
+        </ul>
+      </div>
+
+      <div class="case-section">
+        <h4>Result</h4>
+        <div class="result-highlight">
+          <p><strong>✓ Reduced monthly reporting preparation time by approximately 30% across depot network</strong></p>
+          <p>✓ Eliminated inconsistencies in data formatting, enabling head office to consolidate reports more efficiently</p>
+          <p>✓ Improved accuracy of performance comparisons between depots by standardising metrics and calculation methods</p>
+          <p>✓ Template system was maintained and expanded as new depots were added to the AFGRI network</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case Study 3 -->
+    <div class="case-study">
+      <h3>Healthcare Authorisation Workflow Under SLA Requirements</h3>
+      <div class="case-meta">
+        <span>📋 Role: Medical Confirmation Clerk</span>
+        <span>📅 Duration: 2.5 years (2019–2021)</span>
+        <span>🔧 Tools: Internal Patient Management System, Excel, Medical Aid Platforms</span>
+      </div>
+
+      <div class="case-section">
+        <h4>Situation</h4>
+        <p>A step-down healthcare facility required strict compliance with medical aid authorisation workflows to ensure patient admissions were funded and care could proceed without financial risk. Medical funders imposed service level agreements (SLAs) on authorisation turnaround times, and any delays could result in denied funding or patient care disruptions. The facility needed a disciplined administrative process to manage high-volume authorisations while maintaining 100% compliance with funder requirements.</p>
+      </div>
+
+      <div class="case-section">
+        <h4>Task</h4>
+        <p>Manage the end-to-end patient intake and medical aid authorisation process, ensuring all cases met SLA requirements, funding risks were flagged proactively, and patient administrative records were maintained with meticulous accuracy under strict regulatory and contractual obligations.</p>
+      </div>
+
+      <div class="case-section">
+        <h4>Action</h4>
+        <ul>
+          <li>Processed medical aid authorisations and benefit confirmations for patient admissions and ongoing care under defined SLA timeframes</li>
+          <li>Monitored authorisation turnaround times daily and flagged cases approaching SLA deadlines to prevent delays</li>
+          <li>Conducted pre-admission and concurrent benefit checks, escalating funding risks to clinical and finance teams before patient admission</li>
+          <li>Liaised with medical funders, scheme administrators, and case managers to resolve queries and confirm approvals</li>
+          <li>Maintained comprehensive patient administrative records including demographics, diagnosis codes (ICD-10), length of stay, and funding details</li>
+          <li>Ensured full compliance with medical aid contracts, healthcare regulations, and POPIA confidentiality requirements</li>
+        </ul>
+      </div>
+
+      <div class="case-section">
+        <h4>Result</h4>
+        <div class="result-highlight">
+          <p><strong>✓ Maintained 100% SLA compliance throughout tenure with zero authorisation denials due to administrative delays</strong></p>
+          <p>✓ Proactively identified and escalated funding risks before patient admission, preventing care disruptions and financial exposure</p>
+          <p>✓ Achieved zero POPIA compliance violations or data breaches across all patient records</p>
+          <p>✓ Reduced funder query resolution time by maintaining accurate, complete records that could be referenced immediately during audits</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Available for remote administrative and compliance roles globally</p>
+  <p>South Africa (UTC+2) · Fibre internet with backup power · Immediate availability</p>
+  <p><a href="mailto:cecelia.meintjes@gmail.com">Get in touch →</a></p>
+</footer>
+
+</body>
+</html>
